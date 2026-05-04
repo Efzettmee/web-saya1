@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebApp — Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="toast"><span id="toastIcon"></span><span id="toastText"></span></div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-tag">✦ Mini Web App</div>
+  <h1 class="hero-title">Workspace<br><em>Pribadimu</em></h1>
+  <p class="hero-sub">Nama. Hobi. Data. Semua dalam satu kanvas.</p>
+  <div class="hero-line"></div>
+</header>
+
+<main class="bento">
+
+  <!-- NAMA -->
+  <section class="bento-card card-nama" data-delay="0">
+    <div class="card-eyebrow">01 — Identitas</div>
+    <h2 class="card-heading">Siapa<br>Kamu?</h2>
+    <div class="input-group">
+      <input type="text" id="namaInput" placeholder="Ketik namamu...">
+      <button class="btn btn-ink" onclick="tampilkanNama()">
+        <span>Halo</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div id="hasilNama" class="hasil-nama"></div>
+  </section>
+
+  <!-- DEKORASI TENGAH -->
+  <div class="bento-deco" data-delay="1">
+    <div class="deco-circle"></div>
+    <div class="deco-number">03</div>
+    <div class="deco-label">Sections</div>
+  </div>
+
+  <!-- HOBI -->
+  <section class="bento-card card-hobi" data-delay="2">
+    <div class="card-eyebrow">02 — Koleksi</div>
+    <h2 class="card-heading">Daftar<br>Hobimu</h2>
+    <div class="input-group">
+      <input type="text" id="hobiInput" placeholder="Tambah hobi baru...">
+      <button class="btn btn-amber" onclick="tambahHobi()">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <ul id="listHobi" class="hobi-list"></ul>
+    <button class="btn-ghost" onclick="hapusSemua()">Hapus semua →</button>
+  </section>
+
+  <!-- API USER -->
+  <section class="bento-card card-api" data-delay="3">
+    <div class="card-eyebrow">03 — Direktori</div>
+    <h2 class="card-heading">Cari<br>User</h2>
+    <div class="search-wrap">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <input type="text" id="searchInput" placeholder="Cari nama...">
+    </div>
+    <div id="loading" class="loading-wrap">
+      <div class="loading-dots"><span></span><span></span><span></span></div>
+      <span>Memuat data...</span>
+    </div>
+    <p id="error" class="msg-error"></p>
+    <p id="notFound" class="msg-notfound"></p>
+    <ul id="dataUser" class="user-list"></ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <span>Dibuat dengan ✦ dan semangat</span>
+  <span id="footerCount">0 hobi tercatat</span>
+</footer>
+
+<script src="model.js"></script>
+</body>
+</html>
